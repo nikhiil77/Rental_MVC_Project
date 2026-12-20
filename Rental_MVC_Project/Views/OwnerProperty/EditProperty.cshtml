@@ -1,0 +1,244 @@
+﻿@model Rental_MVC_Project.Models.PendingPropertyCls
+@using Rental_MVC_Project.Models
+
+@{
+    ViewBag.Title = "EditProperty";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Edit Property</h2>
+
+<div>
+    @using (Html.BeginForm("UpdateProperty_BtnClick", "OwnerProperty", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.HiddenFor(m => m.propertyid)
+        <div>
+            <label>Property Name:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.propertyname)
+        </div>
+        <div>
+            <label>Description:</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.description)
+        </div>
+        <div>
+            <label>Category:</label>
+        </div>
+        <div>
+            <select id="catid" name="catid">
+                <option value="">-- Select Category --</option>
+                @foreach (var item in (List<ddlclass>)ViewBag.CategoryList)
+                {
+                    if (item.catid == Model.catid)
+                    {
+                        <option value="@item.catid" selected="selected">@item.catname</option>
+ }
+                    else
+                    {
+                        <option value="@item.catid">@item.catname</option>
+}
+                }
+            </select>
+        </div>
+        <div>
+            <label>Listing Type:</label>
+        </div>
+        <div>
+            @Html.DropDownList("ddllistingtype", (SelectList)ViewBag.SelectListingType, "-- Select Listing Type --")
+        </div>
+        <div>
+            <label>Rent Amount:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.rentamount)
+        </div>
+        <div>
+            <label>Deposit Amount:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.depositamount)
+        </div>
+        <div>
+            <label>Sale Price:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.saleprice)
+        </div>
+        <div>
+            <label>Bedrooms:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.bedrooms)
+        </div>
+        <div>
+            <label>Bathrooms:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.bathrooms)
+        </div>
+        <div>
+            <label>Area (Sq.Ft):</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.areasqft)
+        </div>
+        <div>
+            <label>Furnishing:</label>
+        </div>
+        <div>
+            @Html.DropDownList("ddlfurnishing", (SelectList)ViewBag.SelectFurnishing, "-- Select Furnishing --")
+        </div>
+        <div>
+            <label>Address:</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.address)
+        </div>
+        <div>
+            <label>District:</label>
+        </div>
+        <div>
+            <select id="district-ddl" name="District">
+                <option value="">-- Select District --</option>
+                @foreach (var item in (List<ddlclass>)ViewBag.DistrictList)
+                {
+                    if (item.dname == Model.district)
+                    {
+                        <option value="@item.did" selected="selected">@item.dname</option>
+ }
+                    else
+                    {
+                        <option value="@item.did">@item.dname</option>
+}
+                }
+            </select>
+        </div>
+        <div>
+            <label>City:</label>
+        </div>
+        <div>
+            <select id="city-ddl" name="City">
+                <option value="">-- Select City --</option>
+                @foreach (var item in (List<ddlclass>)ViewBag.CityList)
+                {
+                    if (item.cname == Model.city)
+                    {
+                        <option value="@item.cname" selected="selected">@item.cname</option>
+ }
+                    else
+                    {
+                        <option value="@item.cname">@item.cname</option>
+}
+                }
+            </select>
+        </div>
+        <div>
+            <label>Locality:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.locality)
+        </div>
+        <div>
+            <label>Pincode:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.pincode)
+        </div>
+        <div>
+            <label>Availability:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.availability)
+        </div>
+        <div>
+            <label>Facilities:</label>
+        </div>
+        <div>
+            @foreach (var item in Model.MyFacilities)
+            {
+                <label>
+                    <input type="checkbox" value="@item.Value" checked="@item.IsChecked" name="selectedFacilities" id="@item.Value" />
+                    @Html.Raw(item.Text)
+                </label>
+                <br />
+            }
+        </div>
+        <div>
+            <label>Existing Property Images:</label>
+        </div>
+                        <div>
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Image ID</th>
+                                    <th>Action</th>
+                                </tr>
+                                @foreach (var img in Model.propertyimages)
+                                {
+                <tr>
+                    <td>
+                        <img src="@Url.Content("~/" + img.imagepath.TrimStart('/'))"
+                             width="150" height="100"
+                             style="object-fit:cover;" />
+                    </td>
+                    <td>@img.imageid</td>
+                    <td>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="markImageDelete(@img.imageid, this)">Delete</button>
+                    </td>
+                </tr>                }
+                            </table>
+                        </div>
+                        //Hidden field to store image IDs marked for deletion
+        <input type="hidden" id="deleteImages" name="deleteImageIds" />
+        <div>
+            <label>Add More Property Images:</label>
+        </div>
+        <div>
+            @Html.TextBox("file", "", new { type = "file", multiple = "multiple" })
+        </div>
+        <br />
+        <div>
+            <input type="submit" value="Update Property" />
+        </div>
+    }
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $('#district-ddl').change(function () {
+
+    var districtId = $(this).val();
+
+    $('#city-ddl').empty();
+    $('#city-ddl').append('<option value="">-- Select City --</option>');
+
+    if (districtId != "") {
+        $.ajax({
+            url: '@Url.Action("GetCities", "Property")',
+            type: 'GET',
+            data: { did: districtId },
+            success: function (data) {
+                $.each(data, function (index, item) {
+                    $('#city-ddl').append(
+                        '<option value="' + item.Value + '">' + item.Text + '</option>'
+                    );
+                });
+            }
+        });
+    }
+});
+    function markImageDelete(imageid, btn) {
+        var row = btn.closest("tr");
+        row.style.display = "none";
+        var input = document.getElementById("deleteImages");
+        if (input.value == "") {
+            input.value = imageid;
+        }
+        else {
+            input.value += "," + imageid;
+        }
+    }
+</script>

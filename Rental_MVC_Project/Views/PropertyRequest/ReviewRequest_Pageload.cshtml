@@ -1,0 +1,55 @@
+﻿
+@model Rental_MVC_Project.Models.PropertyRequestCls
+
+@{ ViewBag.Title = "Review Property Request";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<h2>Review Property Request</h2>
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <h4>Request Details</h4>
+    </div>
+    <div class="panel-body">
+        <p>
+            <b>Property Name:</b> @Model.propertyname
+        </p>
+        <p>
+            <b>Renter Name:</b> @Model.rentername
+        </p>
+        <p>
+            <b>Message:</b> @Model.message
+        </p>
+        @if (Model.listingtype == "Rent")
+        {
+<p>
+    <b>Check-in Date:</b>
+    @(Model.checkindate.HasValue ? Model.checkindate.Value.ToString("dd-MM-yyyy") : "-")
+</p>
+                <p>
+                    <b>Check-out Date:</b>
+                    @(Model.checkoutdate.HasValue ? Model.checkoutdate.Value.ToString("dd-MM-yyyy") : "-")
+                </p>}
+        <p>
+            <b>Request Date:</b>
+            @Model.requestdate.ToString("dd-MM-yyyy")
+        </p>
+        <p>
+            <b>Status:</b>
+            <span class="label label-warning">@Model.status</span>
+        </p>
+        <hr />
+        <h4>Owner Decision</h4>
+
+        @Html.ActionLink("Accept Request", "AcceptRequest_Pageload",
+                 "PropertyRequest", new { id = Model.requestid },
+                 new { @class = "btn btn-success" })
+
+        @Html.ActionLink("Reject Request", "RejectRequest_Pageload",
+                 "PropertyRequest", new { id = Model.requestid },
+                 new { @class = "btn btn-danger" })
+        <br /><br />
+        @Html.ActionLink("Back to Incoming Requests",
+                 "IncomingRequests_Pageload", "PropertyRequest",
+                 null, new { @class = "btn btn-default" })
+    </div>
+</div>

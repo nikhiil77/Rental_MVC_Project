@@ -1,0 +1,81 @@
+﻿@model IEnumerable<Rental_MVC_Project.Models.PropertyRequestCls>
+@{
+    ViewBag.Title = "IncomingRequests_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Incoming Property Requests</h2>
+
+@if (Model != null && Model.Any())
+{
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Property Name</th>
+            <th>Renter Name</th>
+            <th>Listing Type</th>
+            <th>Renter Message</th>
+            <th>Rental Dates</th>
+            <th>Request Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+    <tr>
+    <td>@item.propertyname</td>
+    <td>@item.rentername</td>
+    <td>@item.listingtype</td>
+    <td>@item.message</td>
+
+    <td>
+        @if (item.listingtype == "Rent")
+        {
+            <span>Check-in: @(item.checkindate.HasValue ? item.checkindate.Value.ToString("dd-MM-yyyy") : "-")</span>
+            <br />
+            <span>Check-out: @(item.checkoutdate.HasValue ? item.checkoutdate.Value.ToString("dd-MM-yyyy") : "-")</span> 
+        }
+        else
+        {
+            <span>Not applicable</span>
+            }
+    </td>
+
+    <td>@item.requestdate.ToString("dd-MM-yyyy")</td>
+
+    <td>
+        @if (item.status == "Pending")
+        {
+            <span class="label label-warning">Pending</span> 
+            }
+        else if (item.status == "Accepted")
+        {
+            <span class="label label-success">Accepted</span> 
+            }
+        else if (item.status == "Rejected")
+        {
+            <span class="label label-danger">Rejected</span>
+            }
+    </td>
+    <td>
+        @if (item.status == "Pending")
+        {
+            @Html.ActionLink("Review", "ReviewRequest_Pageload", "PropertyRequest",new { id = item.requestid }, new { @class = "btn btn-primary" }) 
+        }
+        else
+        {
+            <span>Reviewed</span>
+            }
+    </td>
+    </tr>
+        }
+    </tbody>
+    </table> 
+    }
+            else
+            {
+<p>No incoming property requests found.</p>
+}
+

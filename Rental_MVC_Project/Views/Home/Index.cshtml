@@ -1,0 +1,14 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="jumbotron">
+    <h2>Welcome to RentEase</h2>
+    @Html.ActionLink("Admin Registration", "Insertadmin_Pageload", "AdminReg")
+    <br /><br />
+    @Html.ActionLink("Owner Registration", "Insertowner_Pageload", "OwnerReg")
+    <br /><br />
+    @Html.ActionLink("Renter Registration", "Insertrenter_Pageload", "RenterReg")
+    <br /><br />
+    @Html.ActionLink("Login", "Login_Pageload", "Login")
+</div>

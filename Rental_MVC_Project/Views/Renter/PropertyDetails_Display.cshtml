@@ -1,0 +1,92 @@
+﻿@model Rental_MVC_Project.Models.PendingPropertyCls
+@{
+    ViewBag.Title = "PropertyDetails_Display";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Property Details</h2>
+@if (TempData["UnavailableMessage"] != null)
+{
+<div class="alert alert-warning">
+    @TempData["UnavailableMessage"]
+</div>}
+<hr />
+<h3>Property Images</h3>
+@if (Model.propertyimages != null && Model.propertyimages.Any())
+{
+    foreach (var img in Model.propertyimages)
+    {
+        <img src="@Url.Content(img.imagepath)"
+             width="300"
+             height="220"
+             style="object-fit:cover; margin:10px;" />
+ }
+}
+else
+{
+    <p>No images available.</p>}
+<hr />
+<h3>Basic Information</h3>
+
+<p><b>Property Name:</b> @Model.propertyname</p>
+<p><b>Owner Name:</b> @Model.ownername</p>
+<p><b>Category:</b> @Model.categoryname</p>
+<p><b>Description:</b> @Model.description</p>
+<p><b>Listing Type:</b> @Model.listingtype</p>
+@if (Model.listingtype == "Rent")
+{
+    <p><b>Rent Amount:</b> ₹@Model.rentamount</p>
+    <p><b>Deposit Amount:</b> ₹@Model.depositamount</p> }
+else if (Model.listingtype == "Sale")
+{
+    <p><b>Sale Price:</b> ₹@Model.saleprice</p>}
+<hr />
+<h3>Property Specifications</h3>
+<p><b>Bedrooms:</b> @Model.bedrooms</p>
+<p><b>Bathrooms:</b> @Model.bathrooms</p>
+<p><b>Area:</b> @Model.areasqft Sq.Ft</p>
+<p><b>Furnishing:</b> @Model.furnishing</p>
+<hr />
+<h3>Location Details</h3>
+<p><b>Address:</b> @Model.address</p>
+<p><b>Locality:</b> @Model.locality</p>
+<p><b>District:</b> @Model.district</p>
+<p><b>City:</b> @Model.city</p>
+<p><b>Pincode:</b> @Model.pincode</p>
+<hr />
+<h3>Facilities Available</h3>
+@if (Model.MyFacilities != null && Model.MyFacilities.Any())
+{
+    <ul>
+        @foreach (var facility in Model.MyFacilities)
+        {
+            <li>@facility.Text</li>
+}
+    </ul> }
+else
+{
+    <p>No facilities listed.</p>}
+<hr />
+<h3>Availability Information</h3>
+
+<p><b>Status:</b> @Model.availability</p>
+<p><b>Posted Date:</b> @Model.posteddate.ToShortDateString()</p>
+<hr />
+@if (Model.availability == "Available")
+{
+@Html.ActionLink("Request This Property", "PropertyRequestForm_Pageload", "Renter", new { id = Model.propertyid }, new { @class = "btn btn-primary" }) }
+            else if (Model.availability == "Rented")
+            {
+<div class="alert alert-warning">
+    This property has already been rented.
+    Please try other available properties.
+</div> }
+            else if (Model.availability == "Sold")
+            {
+<div class="alert alert-danger">
+    This property has already been sold.
+    Please try other available properties.
+</div>}
+<br />
+<br />
+@Html.ActionLink("Back to Properties", "RenterHome_Pageload", "Renter")

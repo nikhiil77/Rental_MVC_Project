@@ -1,0 +1,1132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="MVC_Project_DBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Admin_Reg">
+          <Key>
+            <PropertyRef Name="AdminId" />
+          </Key>
+          <Property Name="AdminId" Type="int" Nullable="false" />
+          <Property Name="AdminName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Phone" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="CatId" />
+          </Key>
+          <Property Name="CatId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CatName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CatDesc" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="CatStatus" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Facilities">
+          <Key>
+            <PropertyRef Name="FacilityId" />
+          </Key>
+          <Property Name="FacilityId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FacilityName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="FacilityStatus" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Login_Tab">
+          <Key>
+            <PropertyRef Name="LogId" />
+          </Key>
+          <Property Name="LogId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegId" Type="int" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LogType" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Owner_Reg">
+          <Key>
+            <PropertyRef Name="OwnerId" />
+          </Key>
+          <Property Name="OwnerId" Type="int" Nullable="false" />
+          <Property Name="OwnerName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Phone" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="City" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Status" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Properties">
+          <Key>
+            <PropertyRef Name="PropertyId" />
+          </Key>
+          <Property Name="PropertyId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OwnerId" Type="int" Nullable="false" />
+          <Property Name="CatId" Type="int" Nullable="false" />
+          <Property Name="PropertyName" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="ListingType" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="RentAmount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="DepositAmount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="SalePrice" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Bedrooms" Type="int" Nullable="false" />
+          <Property Name="Bathrooms" Type="int" Nullable="false" />
+          <Property Name="AreaSqFt" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Furnishing" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Address" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="District" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="City" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Locality" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Pincode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Availability" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="ApprovalStatus" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="PostedDate" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PropertyFacilities">
+          <Key>
+            <PropertyRef Name="PF_Id" />
+          </Key>
+          <Property Name="PF_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PropertyId" Type="int" Nullable="false" />
+          <Property Name="FacilityId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PropertyImages">
+          <Key>
+            <PropertyRef Name="ImageId" />
+          </Key>
+          <Property Name="ImageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PropertyId" Type="int" Nullable="false" />
+          <Property Name="ImagePath" Type="varchar" MaxLength="500" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PropertyRequests">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PropertyId" Type="int" Nullable="false" />
+          <Property Name="RenterId" Type="int" Nullable="false" />
+          <Property Name="CheckInDate" Type="date" />
+          <Property Name="CheckOutDate" Type="date" />
+          <Property Name="Message" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="RequestDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="OwnerResponse" Type="varchar" MaxLength="500" />
+          <Property Name="VisitDate" Type="date" />
+          <Property Name="VisitTime" Type="time" Precision="7" />
+        </EntityType>
+        <EntityType Name="Renter_Reg">
+          <Key>
+            <PropertyRef Name="RenterId" />
+          </Key>
+          <Property Name="RenterId" Type="int" Nullable="false" />
+          <Property Name="RenterName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Phone" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="City" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Status" Type="int" Nullable="false" />
+        </EntityType>
+        <Function Name="sp_adminReg" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="aid" Type="int" Mode="In" />
+          <Parameter Name="ana" Type="varchar" Mode="In" />
+          <Parameter Name="aph" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_approveProperty" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_categoryInsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="catname" Type="varchar" Mode="In" />
+          <Parameter Name="catdesc" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_CountIdLogin" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="email" Type="nvarchar" Mode="In" />
+          <Parameter Name="pwd" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_deleteProperty" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+          <Parameter Name="ownerid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_deletePropertyFacilities" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_deletePropertyImage" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="imageid" Type="int" Mode="In" />
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_deletePropertyRequest" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="requestid" Type="int" Mode="In" />
+          <Parameter Name="renterid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_facilityInsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="fname" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_getApprovedProperties" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_getApprovedPropertyDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_getCategory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_getFacilities" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_getOwnerProperties" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ownerid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_getOwnerRequests" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ownerid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_getPendingProperties" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_getPropertyDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_getPropertyFacilities" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_getPropertyId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ownerid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_getPropertyImages" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_getRenterRequests" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="renterid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_insertPropertyRequest" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+          <Parameter Name="renterid" Type="int" Mode="In" />
+          <Parameter Name="checkindate" Type="date" Mode="In" />
+          <Parameter Name="checkoutdate" Type="date" Mode="In" />
+          <Parameter Name="message" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_LoginId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="email" Type="nvarchar" Mode="In" />
+          <Parameter Name="pwd" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_loginInsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="rid" Type="int" Mode="In" />
+          <Parameter Name="email" Type="nvarchar" Mode="In" />
+          <Parameter Name="pwd" Type="nvarchar" Mode="In" />
+          <Parameter Name="utype" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_loginType" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="email" Type="nvarchar" Mode="In" />
+          <Parameter Name="pwd" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_MaxIdLogin" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_ownerReg" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="oid" Type="int" Mode="In" />
+          <Parameter Name="ona" Type="varchar" Mode="In" />
+          <Parameter Name="oph" Type="varchar" Mode="In" />
+          <Parameter Name="oaddr" Type="nvarchar" Mode="In" />
+          <Parameter Name="ocity" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_propertyFacilityInsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+          <Parameter Name="facilityid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_propertyImageInsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+          <Parameter Name="imagepath" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_propertyInsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ownerid" Type="int" Mode="In" />
+          <Parameter Name="catid" Type="int" Mode="In" />
+          <Parameter Name="propertyname" Type="varchar" Mode="In" />
+          <Parameter Name="description" Type="varchar" Mode="In" />
+          <Parameter Name="listingtype" Type="varchar" Mode="In" />
+          <Parameter Name="rentamount" Type="decimal" Mode="In" />
+          <Parameter Name="depositamount" Type="decimal" Mode="In" />
+          <Parameter Name="saleprice" Type="decimal" Mode="In" />
+          <Parameter Name="bedrooms" Type="int" Mode="In" />
+          <Parameter Name="bathrooms" Type="int" Mode="In" />
+          <Parameter Name="areasqft" Type="decimal" Mode="In" />
+          <Parameter Name="furnishing" Type="varchar" Mode="In" />
+          <Parameter Name="address" Type="varchar" Mode="In" />
+          <Parameter Name="district" Type="varchar" Mode="In" />
+          <Parameter Name="city" Type="varchar" Mode="In" />
+          <Parameter Name="locality" Type="varchar" Mode="In" />
+          <Parameter Name="pincode" Type="varchar" Mode="In" />
+          <Parameter Name="posteddate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="sp_rejectProperty" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_renterReg" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="rid" Type="int" Mode="In" />
+          <Parameter Name="rna" Type="varchar" Mode="In" />
+          <Parameter Name="rph" Type="varchar" Mode="In" />
+          <Parameter Name="raddr" Type="nvarchar" Mode="In" />
+          <Parameter Name="rcity" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_resubmitProperty" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+          <Parameter Name="ownerid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_searchApprovedProperties" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="qry" Type="nvarchar(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_updateProperty" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="propertyid" Type="int" Mode="In" />
+          <Parameter Name="ownerid" Type="int" Mode="In" />
+          <Parameter Name="catid" Type="int" Mode="In" />
+          <Parameter Name="propertyname" Type="varchar" Mode="In" />
+          <Parameter Name="description" Type="varchar" Mode="In" />
+          <Parameter Name="listingtype" Type="varchar" Mode="In" />
+          <Parameter Name="rentamount" Type="decimal" Mode="In" />
+          <Parameter Name="depositamount" Type="decimal" Mode="In" />
+          <Parameter Name="saleprice" Type="decimal" Mode="In" />
+          <Parameter Name="bedrooms" Type="int" Mode="In" />
+          <Parameter Name="bathrooms" Type="int" Mode="In" />
+          <Parameter Name="areasqft" Type="decimal" Mode="In" />
+          <Parameter Name="furnishing" Type="varchar" Mode="In" />
+          <Parameter Name="address" Type="varchar" Mode="In" />
+          <Parameter Name="district" Type="varchar" Mode="In" />
+          <Parameter Name="city" Type="varchar" Mode="In" />
+          <Parameter Name="locality" Type="varchar" Mode="In" />
+          <Parameter Name="pincode" Type="varchar" Mode="In" />
+          <Parameter Name="availability" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_updatePropertyRequest" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="requestid" Type="int" Mode="In" />
+          <Parameter Name="status" Type="varchar" Mode="In" />
+          <Parameter Name="ownerresponse" Type="varchar" Mode="In" />
+          <Parameter Name="visitdate" Type="date" Mode="In" />
+          <Parameter Name="visittime" Type="time" Mode="In" />
+        </Function>
+        <Function Name="sp_updateRenterPropertyRequest" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="requestid" Type="int" Mode="In" />
+          <Parameter Name="renterid" Type="int" Mode="In" />
+          <Parameter Name="checkindate" Type="date" Mode="In" />
+          <Parameter Name="checkoutdate" Type="date" Mode="In" />
+          <Parameter Name="message" Type="varchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="MVC_Project_DBModelStoreContainer">
+          <EntitySet Name="Admin_Reg" EntityType="Self.Admin_Reg" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Facilities" EntityType="Self.Facilities" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Login_Tab" EntityType="Self.Login_Tab" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Owner_Reg" EntityType="Self.Owner_Reg" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Properties" EntityType="Self.Properties" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PropertyFacilities" EntityType="Self.PropertyFacilities" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PropertyImages" EntityType="Self.PropertyImages" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PropertyRequests" EntityType="Self.PropertyRequests" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Renter_Reg" EntityType="Self.Renter_Reg" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MVC_Project_DBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Admin_Reg">
+          <Key>
+            <PropertyRef Name="AdminId" />
+          </Key>
+          <Property Name="AdminId" Type="Int32" Nullable="false" />
+          <Property Name="AdminName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Login_Tab">
+          <Key>
+            <PropertyRef Name="LogId" />
+          </Key>
+          <Property Name="LogId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="Int32" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LogType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Owner_Reg">
+          <Key>
+            <PropertyRef Name="OwnerId" />
+          </Key>
+          <Property Name="OwnerId" Type="Int32" Nullable="false" />
+          <Property Name="OwnerName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Renter_Reg">
+          <Key>
+            <PropertyRef Name="RenterId" />
+          </Key>
+          <Property Name="RenterId" Type="Int32" Nullable="false" />
+          <Property Name="RenterName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="MVC_Project_DBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Admin_Reg" EntityType="Self.Admin_Reg" />
+          <EntitySet Name="Login_Tab" EntityType="Self.Login_Tab" />
+          <EntitySet Name="Owner_Reg" EntityType="Self.Owner_Reg" />
+          <EntitySet Name="Renter_Reg" EntityType="Self.Renter_Reg" />
+          <FunctionImport Name="sp_adminReg">
+            <Parameter Name="aid" Mode="In" Type="Int32" />
+            <Parameter Name="ana" Mode="In" Type="String" />
+            <Parameter Name="aph" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_CountIdLogin" ReturnType="Collection(Int32)">
+            <Parameter Name="email" Mode="In" Type="String" />
+            <Parameter Name="pwd" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_LoginId" ReturnType="Collection(Int32)">
+            <Parameter Name="email" Mode="In" Type="String" />
+            <Parameter Name="pwd" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_loginInsert">
+            <Parameter Name="rid" Mode="In" Type="Int32" />
+            <Parameter Name="email" Mode="In" Type="String" />
+            <Parameter Name="pwd" Mode="In" Type="String" />
+            <Parameter Name="utype" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_loginType" ReturnType="Collection(String)">
+            <Parameter Name="email" Mode="In" Type="String" />
+            <Parameter Name="pwd" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_MaxIdLogin" ReturnType="Collection(Int32)" />
+          <FunctionImport Name="sp_ownerReg">
+            <Parameter Name="oid" Mode="In" Type="Int32" />
+            <Parameter Name="ona" Mode="In" Type="String" />
+            <Parameter Name="oph" Mode="In" Type="String" />
+            <Parameter Name="oaddr" Mode="In" Type="String" />
+            <Parameter Name="ocity" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_renterReg">
+            <Parameter Name="rid" Mode="In" Type="Int32" />
+            <Parameter Name="rna" Mode="In" Type="String" />
+            <Parameter Name="rph" Mode="In" Type="String" />
+            <Parameter Name="raddr" Mode="In" Type="String" />
+            <Parameter Name="rcity" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="Categories" EntityType="MVC_Project_DBModel.Category" />
+          <EntitySet Name="Facilities" EntityType="MVC_Project_DBModel.Facility" />
+          <FunctionImport Name="sp_categoryInsert">
+            <Parameter Name="catname" Mode="In" Type="String" />
+            <Parameter Name="catdesc" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_facilityInsert">
+          <Parameter Name="fname" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="Properties" EntityType="MVC_Project_DBModel.Property" />
+          <FunctionImport Name="sp_propertyInsert">
+            <Parameter Name="ownerid" Mode="In" Type="Int32" />
+            <Parameter Name="catid" Mode="In" Type="Int32" />
+            <Parameter Name="propertyname" Mode="In" Type="String" />
+            <Parameter Name="description" Mode="In" Type="String" />
+            <Parameter Name="listingtype" Mode="In" Type="String" />
+            <Parameter Name="rentamount" Mode="In" Type="Decimal" />
+            <Parameter Name="depositamount" Mode="In" Type="Decimal" />
+            <Parameter Name="saleprice" Mode="In" Type="Decimal" />
+            <Parameter Name="bedrooms" Mode="In" Type="Int32" />
+            <Parameter Name="bathrooms" Mode="In" Type="Int32" />
+            <Parameter Name="areasqft" Mode="In" Type="Decimal" />
+            <Parameter Name="furnishing" Mode="In" Type="String" />
+            <Parameter Name="address" Mode="In" Type="String" />
+            <Parameter Name="district" Mode="In" Type="String" />
+            <Parameter Name="city" Mode="In" Type="String" />
+            <Parameter Name="locality" Mode="In" Type="String" />
+            <Parameter Name="pincode" Mode="In" Type="String" />
+            <Parameter Name="posteddate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <EntitySet Name="PropertyFacilities" EntityType="MVC_Project_DBModel.PropertyFacility" />
+          <EntitySet Name="PropertyImages" EntityType="MVC_Project_DBModel.PropertyImage" />
+          <FunctionImport Name="sp_propertyFacilityInsert">
+            <Parameter Name="propertyid" Mode="In" Type="Int32" />
+            <Parameter Name="facilityid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_propertyImageInsert">
+            <Parameter Name="propertyid" Mode="In" Type="Int32" />
+            <Parameter Name="imagepath" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_getCategory" ReturnType="Collection(MVC_Project_DBModel.sp_getCategory_Result)" />
+          <FunctionImport Name="sp_getFacilities" ReturnType="Collection(MVC_Project_DBModel.sp_getFacilities_Result)" />
+          <FunctionImport Name="sp_getPropertyId" ReturnType="Collection(Int32)">
+          <Parameter Name="ownerid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_getPendingProperties" ReturnType="Collection(MVC_Project_DBModel.sp_getPendingProperties_Result)" />
+          <FunctionImport Name="sp_approveProperty">
+          <Parameter Name="propertyid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_rejectProperty">
+          <Parameter Name="propertyid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_deleteProperty">
+            <Parameter Name="propertyid" Mode="In" Type="Int32" />
+            <Parameter Name="ownerid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_getOwnerProperties" ReturnType="Collection(MVC_Project_DBModel.sp_getOwnerProperties_Result)">
+          <Parameter Name="ownerid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_getPropertyDetails" ReturnType="Collection(MVC_Project_DBModel.sp_getPropertyDetails_Result)">
+          <Parameter Name="propertyid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_getPropertyFacilities" ReturnType="Collection(MVC_Project_DBModel.sp_getPropertyFacilities_Result)">
+          <Parameter Name="propertyid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_updateProperty">
+            <Parameter Name="propertyid" Mode="In" Type="Int32" />
+            <Parameter Name="ownerid" Mode="In" Type="Int32" />
+            <Parameter Name="catid" Mode="In" Type="Int32" />
+            <Parameter Name="propertyname" Mode="In" Type="String" />
+            <Parameter Name="description" Mode="In" Type="String" />
+            <Parameter Name="listingtype" Mode="In" Type="String" />
+            <Parameter Name="rentamount" Mode="In" Type="Decimal" />
+            <Parameter Name="depositamount" Mode="In" Type="Decimal" />
+            <Parameter Name="saleprice" Mode="In" Type="Decimal" />
+            <Parameter Name="bedrooms" Mode="In" Type="Int32" />
+            <Parameter Name="bathrooms" Mode="In" Type="Int32" />
+            <Parameter Name="areasqft" Mode="In" Type="Decimal" />
+            <Parameter Name="furnishing" Mode="In" Type="String" />
+            <Parameter Name="address" Mode="In" Type="String" />
+            <Parameter Name="district" Mode="In" Type="String" />
+            <Parameter Name="city" Mode="In" Type="String" />
+            <Parameter Name="locality" Mode="In" Type="String" />
+            <Parameter Name="pincode" Mode="In" Type="String" />
+            <Parameter Name="availability" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_getPropertyImages" ReturnType="Collection(String)">
+          <Parameter Name="propertyid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_deletePropertyFacilities">
+          <Parameter Name="propertyid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_deletePropertyImage">
+            <Parameter Name="imageid" Mode="In" Type="Int32" />
+            <Parameter Name="propertyid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_resubmitProperty">
+            <Parameter Name="propertyid" Mode="In" Type="Int32" />
+            <Parameter Name="ownerid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_getApprovedProperties" ReturnType="Collection(MVC_Project_DBModel.sp_getApprovedProperties_Result)" />
+          <FunctionImport Name="sp_getApprovedPropertyDetails" ReturnType="Collection(MVC_Project_DBModel.sp_getApprovedPropertyDetails_Result)">
+          <Parameter Name="propertyid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_searchApprovedProperties" ReturnType="Collection(MVC_Project_DBModel.sp_searchApprovedProperties_Result)">
+          <Parameter Name="qry" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="PropertyRequests" EntityType="MVC_Project_DBModel.PropertyRequest" />
+          <FunctionImport Name="sp_getOwnerRequests" ReturnType="Collection(MVC_Project_DBModel.sp_getOwnerRequests_Result)">
+          <Parameter Name="ownerid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_getRenterRequests" ReturnType="Collection(MVC_Project_DBModel.sp_getRenterRequests_Result)">
+          <Parameter Name="renterid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_insertPropertyRequest">
+            <Parameter Name="propertyid" Mode="In" Type="Int32" />
+            <Parameter Name="renterid" Mode="In" Type="Int32" />
+            <Parameter Name="checkindate" Mode="In" Type="DateTime" />
+            <Parameter Name="checkoutdate" Mode="In" Type="DateTime" />
+            <Parameter Name="message" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_updatePropertyRequest">
+            <Parameter Name="requestid" Mode="In" Type="Int32" />
+            <Parameter Name="status" Mode="In" Type="String" />
+            <Parameter Name="ownerresponse" Mode="In" Type="String" />
+            <Parameter Name="visitdate" Mode="In" Type="DateTime" />
+            <Parameter Name="visittime" Mode="In" Type="Time" />
+          </FunctionImport>
+          <FunctionImport Name="sp_deletePropertyRequest">
+            <Parameter Name="requestid" Mode="In" Type="Int32" />
+            <Parameter Name="renterid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_updateRenterPropertyRequest">
+            <Parameter Name="requestid" Mode="In" Type="Int32" />
+            <Parameter Name="renterid" Mode="In" Type="Int32" />
+            <Parameter Name="checkindate" Mode="In" Type="DateTime" />
+            <Parameter Name="checkoutdate" Mode="In" Type="DateTime" />
+            <Parameter Name="message" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="CatId" />
+          </Key>
+          <Property Name="CatId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CatName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CatDesc" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="CatStatus" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Facility">
+          <Key>
+            <PropertyRef Name="FacilityId" />
+          </Key>
+          <Property Name="FacilityId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FacilityName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FacilityStatus" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Property">
+          <Key>
+            <PropertyRef Name="PropertyId" />
+          </Key>
+          <Property Name="PropertyId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OwnerId" Type="Int32" Nullable="false" />
+          <Property Name="CatId" Type="Int32" Nullable="false" />
+          <Property Name="PropertyName" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ListingType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RentAmount" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="DepositAmount" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="SalePrice" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="Bedrooms" Type="Int32" Nullable="false" />
+          <Property Name="Bathrooms" Type="Int32" Nullable="false" />
+          <Property Name="AreaSqFt" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="Furnishing" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="District" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Locality" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Pincode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Availability" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ApprovalStatus" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PostedDate" Type="DateTime" Nullable="false" Precision="0" />
+        </EntityType>
+        <EntityType Name="PropertyFacility">
+          <Key>
+            <PropertyRef Name="PF_Id" />
+          </Key>
+          <Property Name="PF_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PropertyId" Type="Int32" Nullable="false" />
+          <Property Name="FacilityId" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PropertyImage">
+          <Key>
+            <PropertyRef Name="ImageId" />
+          </Key>
+          <Property Name="ImageId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PropertyId" Type="Int32" Nullable="false" />
+          <Property Name="ImagePath" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <ComplexType Name="sp_getCategory_Result">
+          <Property Type="Int32" Name="CatId" Nullable="false" />
+          <Property Type="String" Name="CatName" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="sp_getFacilities_Result">
+          <Property Type="Int32" Name="FacilityId" Nullable="false" />
+          <Property Type="String" Name="FacilityName" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="sp_getPendingProperties_Result">
+          <Property Type="Int32" Name="PropertyId" Nullable="false" />
+          <Property Type="String" Name="PropertyName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="500" />
+          <Property Type="String" Name="CatName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="ListingType" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="RentAmount" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="SalePrice" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="District" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="City" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Locality" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Address" Nullable="false" MaxLength="250" />
+          <Property Type="String" Name="ImagePath" Nullable="true" MaxLength="500" />
+        </ComplexType>
+        <ComplexType Name="sp_getOwnerProperties_Result">
+          <Property Type="Int32" Name="PropertyId" Nullable="false" />
+          <Property Type="String" Name="PropertyName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="CatName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="ListingType" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="RentAmount" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="SalePrice" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="District" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="City" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="ApprovalStatus" Nullable="false" MaxLength="20" />
+          <Property Type="DateTime" Name="PostedDate" Nullable="false" />
+          <Property Type="String" Name="ImagePath" Nullable="true" MaxLength="500" />
+        </ComplexType>
+        <ComplexType Name="sp_getPropertyDetails_Result">
+          <Property Type="Int32" Name="PropertyId" Nullable="false" />
+          <Property Type="Int32" Name="OwnerId" Nullable="false" />
+          <Property Type="Int32" Name="CatId" Nullable="false" />
+          <Property Type="String" Name="CatName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="PropertyName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="500" />
+          <Property Type="String" Name="ListingType" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="RentAmount" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="DepositAmount" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="SalePrice" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="Bedrooms" Nullable="false" />
+          <Property Type="Int32" Name="Bathrooms" Nullable="false" />
+          <Property Type="Decimal" Name="AreaSqFt" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="Furnishing" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Address" Nullable="false" MaxLength="250" />
+          <Property Type="String" Name="District" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="City" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Locality" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Pincode" Nullable="false" MaxLength="10" />
+          <Property Type="String" Name="Availability" Nullable="false" MaxLength="20" />
+          <Property Type="String" Name="ApprovalStatus" Nullable="false" MaxLength="20" />
+          <Property Type="DateTime" Name="PostedDate" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="sp_getPropertyFacilities_Result">
+          <Property Type="Int32" Name="FacilityId" Nullable="false" />
+          <Property Type="String" Name="FacilityName" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="sp_getApprovedProperties_Result">
+          <Property Type="Int32" Name="PropertyId" Nullable="false" />
+          <Property Type="String" Name="PropertyName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="OwnerName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="CatName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="ListingType" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="RentAmount" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="SalePrice" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="District" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="City" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Availability" Nullable="false" MaxLength="20" />
+          <Property Type="Int32" Name="ImageId" Nullable="true" />
+          <Property Type="String" Name="ImagePath" Nullable="true" MaxLength="500" />
+        </ComplexType>
+        <ComplexType Name="sp_getApprovedPropertyDetails_Result">
+          <Property Type="Int32" Name="PropertyId" Nullable="false" />
+          <Property Type="Int32" Name="OwnerId" Nullable="false" />
+          <Property Type="String" Name="OwnerName" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="CatId" Nullable="false" />
+          <Property Type="String" Name="CatName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="PropertyName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="500" />
+          <Property Type="String" Name="ListingType" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="RentAmount" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="DepositAmount" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="SalePrice" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Int32" Name="Bedrooms" Nullable="false" />
+          <Property Type="Int32" Name="Bathrooms" Nullable="false" />
+          <Property Type="Decimal" Name="AreaSqFt" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="Furnishing" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Address" Nullable="false" MaxLength="250" />
+          <Property Type="String" Name="District" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="City" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Locality" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Pincode" Nullable="false" MaxLength="10" />
+          <Property Type="String" Name="Availability" Nullable="false" MaxLength="20" />
+          <Property Type="DateTime" Name="PostedDate" Nullable="false" />
+          <Property Type="Int32" Name="ImageId" Nullable="true" />
+          <Property Type="String" Name="ImagePath" Nullable="true" MaxLength="500" />
+        </ComplexType>
+        <ComplexType Name="sp_searchApprovedProperties_Result">
+          <Property Type="Int32" Name="PropertyId" Nullable="false" />
+          <Property Type="String" Name="PropertyName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="OwnerName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="CatName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="ListingType" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="RentAmount" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="SalePrice" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="District" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="City" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Availability" Nullable="false" MaxLength="20" />
+          <Property Type="Int32" Name="ImageId" Nullable="true" />
+          <Property Type="String" Name="ImagePath" Nullable="true" MaxLength="500" />
+        </ComplexType>
+        <EntityType Name="PropertyRequest">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PropertyId" Type="Int32" Nullable="false" />
+          <Property Name="RenterId" Type="Int32" Nullable="false" />
+          <Property Name="CheckInDate" Type="DateTime" Precision="0" />
+          <Property Name="CheckOutDate" Type="DateTime" Precision="0" />
+          <Property Name="Message" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="RequestDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="OwnerResponse" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="VisitDate" Type="DateTime" Precision="0" />
+          <Property Name="VisitTime" Type="Time" Precision="7" />
+        </EntityType>
+        <ComplexType Name="sp_getOwnerRequests_Result">
+          <Property Type="Int32" Name="RequestId" Nullable="false" />
+          <Property Type="Int32" Name="PropertyId" Nullable="false" />
+          <Property Type="Int32" Name="RenterId" Nullable="false" />
+          <Property Type="DateTime" Name="CheckInDate" Nullable="true" />
+          <Property Type="DateTime" Name="CheckOutDate" Nullable="true" />
+          <Property Type="String" Name="Message" Nullable="false" MaxLength="500" />
+          <Property Type="DateTime" Name="RequestDate" Nullable="false" Precision="23" />
+          <Property Type="String" Name="Status" Nullable="false" MaxLength="20" />
+          <Property Type="String" Name="OwnerResponse" Nullable="true" MaxLength="500" />
+          <Property Type="DateTime" Name="VisitDate" Nullable="true" />
+          <Property Type="Time" Name="VisitTime" Nullable="true" />
+          <Property Type="String" Name="PropertyName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="RenterName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="ListingType" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="sp_getRenterRequests_Result">
+          <Property Type="Int32" Name="RequestId" Nullable="false" />
+          <Property Type="Int32" Name="PropertyId" Nullable="false" />
+          <Property Type="Int32" Name="RenterId" Nullable="false" />
+          <Property Type="DateTime" Name="CheckInDate" Nullable="true" />
+          <Property Type="DateTime" Name="CheckOutDate" Nullable="true" />
+          <Property Type="String" Name="Message" Nullable="false" MaxLength="500" />
+          <Property Type="DateTime" Name="RequestDate" Nullable="false" Precision="23" />
+          <Property Type="String" Name="Status" Nullable="false" MaxLength="20" />
+          <Property Type="String" Name="OwnerResponse" Nullable="true" MaxLength="500" />
+          <Property Type="DateTime" Name="VisitDate" Nullable="true" />
+          <Property Type="Time" Name="VisitTime" Nullable="true" />
+          <Property Type="String" Name="PropertyName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="OwnerName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="ListingType" Nullable="false" MaxLength="50" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="MVC_Project_DBModelStoreContainer" CdmEntityContainer="MVC_Project_DBEntities">
+          <EntitySetMapping Name="Admin_Reg">
+            <EntityTypeMapping TypeName="MVC_Project_DBModel.Admin_Reg">
+              <MappingFragment StoreEntitySet="Admin_Reg">
+                <ScalarProperty Name="AdminId" ColumnName="AdminId" />
+                <ScalarProperty Name="AdminName" ColumnName="AdminName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Login_Tab">
+            <EntityTypeMapping TypeName="MVC_Project_DBModel.Login_Tab">
+              <MappingFragment StoreEntitySet="Login_Tab">
+                <ScalarProperty Name="LogId" ColumnName="LogId" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="LogType" ColumnName="LogType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Owner_Reg">
+            <EntityTypeMapping TypeName="MVC_Project_DBModel.Owner_Reg">
+              <MappingFragment StoreEntitySet="Owner_Reg">
+                <ScalarProperty Name="OwnerId" ColumnName="OwnerId" />
+                <ScalarProperty Name="OwnerName" ColumnName="OwnerName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Renter_Reg">
+            <EntityTypeMapping TypeName="MVC_Project_DBModel.Renter_Reg">
+              <MappingFragment StoreEntitySet="Renter_Reg">
+                <ScalarProperty Name="RenterId" ColumnName="RenterId" />
+                <ScalarProperty Name="RenterName" ColumnName="RenterName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_adminReg" FunctionName="MVC_Project_DBModel.Store.sp_adminReg" />
+          <FunctionImportMapping FunctionImportName="sp_CountIdLogin" FunctionName="MVC_Project_DBModel.Store.sp_CountIdLogin" />
+          <FunctionImportMapping FunctionImportName="sp_LoginId" FunctionName="MVC_Project_DBModel.Store.sp_LoginId" />
+          <FunctionImportMapping FunctionImportName="sp_loginInsert" FunctionName="MVC_Project_DBModel.Store.sp_loginInsert" />
+          <FunctionImportMapping FunctionImportName="sp_loginType" FunctionName="MVC_Project_DBModel.Store.sp_loginType" />
+          <FunctionImportMapping FunctionImportName="sp_MaxIdLogin" FunctionName="MVC_Project_DBModel.Store.sp_MaxIdLogin" />
+          <FunctionImportMapping FunctionImportName="sp_ownerReg" FunctionName="MVC_Project_DBModel.Store.sp_ownerReg" />
+          <FunctionImportMapping FunctionImportName="sp_renterReg" FunctionName="MVC_Project_DBModel.Store.sp_renterReg" />
+          <EntitySetMapping Name="Categories">
+            <EntityTypeMapping TypeName="MVC_Project_DBModel.Category">
+              <MappingFragment StoreEntitySet="Category">
+                <ScalarProperty Name="CatStatus" ColumnName="CatStatus" />
+                <ScalarProperty Name="CatDesc" ColumnName="CatDesc" />
+                <ScalarProperty Name="CatName" ColumnName="CatName" />
+                <ScalarProperty Name="CatId" ColumnName="CatId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Facilities">
+            <EntityTypeMapping TypeName="MVC_Project_DBModel.Facility">
+              <MappingFragment StoreEntitySet="Facilities">
+                <ScalarProperty Name="FacilityStatus" ColumnName="FacilityStatus" />
+                <ScalarProperty Name="FacilityName" ColumnName="FacilityName" />
+                <ScalarProperty Name="FacilityId" ColumnName="FacilityId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_categoryInsert" FunctionName="MVC_Project_DBModel.Store.sp_categoryInsert" />
+          <FunctionImportMapping FunctionImportName="sp_facilityInsert" FunctionName="MVC_Project_DBModel.Store.sp_facilityInsert" />
+          <EntitySetMapping Name="Properties">
+            <EntityTypeMapping TypeName="MVC_Project_DBModel.Property">
+              <MappingFragment StoreEntitySet="Properties">
+                <ScalarProperty Name="PostedDate" ColumnName="PostedDate" />
+                <ScalarProperty Name="ApprovalStatus" ColumnName="ApprovalStatus" />
+                <ScalarProperty Name="Availability" ColumnName="Availability" />
+                <ScalarProperty Name="Pincode" ColumnName="Pincode" />
+                <ScalarProperty Name="Locality" ColumnName="Locality" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="District" ColumnName="District" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Furnishing" ColumnName="Furnishing" />
+                <ScalarProperty Name="AreaSqFt" ColumnName="AreaSqFt" />
+                <ScalarProperty Name="Bathrooms" ColumnName="Bathrooms" />
+                <ScalarProperty Name="Bedrooms" ColumnName="Bedrooms" />
+                <ScalarProperty Name="SalePrice" ColumnName="SalePrice" />
+                <ScalarProperty Name="DepositAmount" ColumnName="DepositAmount" />
+                <ScalarProperty Name="RentAmount" ColumnName="RentAmount" />
+                <ScalarProperty Name="ListingType" ColumnName="ListingType" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="PropertyName" ColumnName="PropertyName" />
+                <ScalarProperty Name="CatId" ColumnName="CatId" />
+                <ScalarProperty Name="OwnerId" ColumnName="OwnerId" />
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_propertyInsert" FunctionName="MVC_Project_DBModel.Store.sp_propertyInsert" />
+          <EntitySetMapping Name="PropertyFacilities">
+            <EntityTypeMapping TypeName="MVC_Project_DBModel.PropertyFacility">
+              <MappingFragment StoreEntitySet="PropertyFacilities">
+                <ScalarProperty Name="FacilityId" ColumnName="FacilityId" />
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="PF_Id" ColumnName="PF_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PropertyImages">
+            <EntityTypeMapping TypeName="MVC_Project_DBModel.PropertyImage">
+              <MappingFragment StoreEntitySet="PropertyImages">
+                <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="ImageId" ColumnName="ImageId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_propertyFacilityInsert" FunctionName="MVC_Project_DBModel.Store.sp_propertyFacilityInsert" />
+          <FunctionImportMapping FunctionImportName="sp_propertyImageInsert" FunctionName="MVC_Project_DBModel.Store.sp_propertyImageInsert" />
+          <FunctionImportMapping FunctionImportName="sp_getCategory" FunctionName="MVC_Project_DBModel.Store.sp_getCategory">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVC_Project_DBModel.sp_getCategory_Result">
+                <ScalarProperty Name="CatId" ColumnName="CatId" />
+                <ScalarProperty Name="CatName" ColumnName="CatName" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_getFacilities" FunctionName="MVC_Project_DBModel.Store.sp_getFacilities">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVC_Project_DBModel.sp_getFacilities_Result">
+                <ScalarProperty Name="FacilityId" ColumnName="FacilityId" />
+                <ScalarProperty Name="FacilityName" ColumnName="FacilityName" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_getPropertyId" FunctionName="MVC_Project_DBModel.Store.sp_getPropertyId" />
+          <FunctionImportMapping FunctionImportName="sp_getPendingProperties" FunctionName="MVC_Project_DBModel.Store.sp_getPendingProperties">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVC_Project_DBModel.sp_getPendingProperties_Result">
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="PropertyName" ColumnName="PropertyName" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="CatName" ColumnName="CatName" />
+                <ScalarProperty Name="ListingType" ColumnName="ListingType" />
+                <ScalarProperty Name="RentAmount" ColumnName="RentAmount" />
+                <ScalarProperty Name="SalePrice" ColumnName="SalePrice" />
+                <ScalarProperty Name="District" ColumnName="District" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Locality" ColumnName="Locality" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_approveProperty" FunctionName="MVC_Project_DBModel.Store.sp_approveProperty" />
+          <FunctionImportMapping FunctionImportName="sp_rejectProperty" FunctionName="MVC_Project_DBModel.Store.sp_rejectProperty" />
+          <FunctionImportMapping FunctionImportName="sp_deleteProperty" FunctionName="MVC_Project_DBModel.Store.sp_deleteProperty" />
+          <FunctionImportMapping FunctionImportName="sp_getOwnerProperties" FunctionName="MVC_Project_DBModel.Store.sp_getOwnerProperties">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVC_Project_DBModel.sp_getOwnerProperties_Result">
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="PropertyName" ColumnName="PropertyName" />
+                <ScalarProperty Name="CatName" ColumnName="CatName" />
+                <ScalarProperty Name="ListingType" ColumnName="ListingType" />
+                <ScalarProperty Name="RentAmount" ColumnName="RentAmount" />
+                <ScalarProperty Name="SalePrice" ColumnName="SalePrice" />
+                <ScalarProperty Name="District" ColumnName="District" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="ApprovalStatus" ColumnName="ApprovalStatus" />
+                <ScalarProperty Name="PostedDate" ColumnName="PostedDate" />
+                <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_getPropertyDetails" FunctionName="MVC_Project_DBModel.Store.sp_getPropertyDetails">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVC_Project_DBModel.sp_getPropertyDetails_Result">
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="OwnerId" ColumnName="OwnerId" />
+                <ScalarProperty Name="CatId" ColumnName="CatId" />
+                <ScalarProperty Name="CatName" ColumnName="CatName" />
+                <ScalarProperty Name="PropertyName" ColumnName="PropertyName" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ListingType" ColumnName="ListingType" />
+                <ScalarProperty Name="RentAmount" ColumnName="RentAmount" />
+                <ScalarProperty Name="DepositAmount" ColumnName="DepositAmount" />
+                <ScalarProperty Name="SalePrice" ColumnName="SalePrice" />
+                <ScalarProperty Name="Bedrooms" ColumnName="Bedrooms" />
+                <ScalarProperty Name="Bathrooms" ColumnName="Bathrooms" />
+                <ScalarProperty Name="AreaSqFt" ColumnName="AreaSqFt" />
+                <ScalarProperty Name="Furnishing" ColumnName="Furnishing" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="District" ColumnName="District" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Locality" ColumnName="Locality" />
+                <ScalarProperty Name="Pincode" ColumnName="Pincode" />
+                <ScalarProperty Name="Availability" ColumnName="Availability" />
+                <ScalarProperty Name="ApprovalStatus" ColumnName="ApprovalStatus" />
+                <ScalarProperty Name="PostedDate" ColumnName="PostedDate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_getPropertyFacilities" FunctionName="MVC_Project_DBModel.Store.sp_getPropertyFacilities">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVC_Project_DBModel.sp_getPropertyFacilities_Result">
+                <ScalarProperty Name="FacilityId" ColumnName="FacilityId" />
+                <ScalarProperty Name="FacilityName" ColumnName="FacilityName" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_updateProperty" FunctionName="MVC_Project_DBModel.Store.sp_updateProperty" />
+          <FunctionImportMapping FunctionImportName="sp_getPropertyImages" FunctionName="MVC_Project_DBModel.Store.sp_getPropertyImages" />
+          <FunctionImportMapping FunctionImportName="sp_deletePropertyFacilities" FunctionName="MVC_Project_DBModel.Store.sp_deletePropertyFacilities" />
+          <FunctionImportMapping FunctionImportName="sp_deletePropertyImage" FunctionName="MVC_Project_DBModel.Store.sp_deletePropertyImage" />
+          <FunctionImportMapping FunctionImportName="sp_resubmitProperty" FunctionName="MVC_Project_DBModel.Store.sp_resubmitProperty" />
+          <FunctionImportMapping FunctionImportName="sp_getApprovedProperties" FunctionName="MVC_Project_DBModel.Store.sp_getApprovedProperties">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVC_Project_DBModel.sp_getApprovedProperties_Result">
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="PropertyName" ColumnName="PropertyName" />
+                <ScalarProperty Name="OwnerName" ColumnName="OwnerName" />
+                <ScalarProperty Name="CatName" ColumnName="CatName" />
+                <ScalarProperty Name="ListingType" ColumnName="ListingType" />
+                <ScalarProperty Name="RentAmount" ColumnName="RentAmount" />
+                <ScalarProperty Name="SalePrice" ColumnName="SalePrice" />
+                <ScalarProperty Name="District" ColumnName="District" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Availability" ColumnName="Availability" />
+                <ScalarProperty Name="ImageId" ColumnName="ImageId" />
+                <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_getApprovedPropertyDetails" FunctionName="MVC_Project_DBModel.Store.sp_getApprovedPropertyDetails">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVC_Project_DBModel.sp_getApprovedPropertyDetails_Result">
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="OwnerId" ColumnName="OwnerId" />
+                <ScalarProperty Name="OwnerName" ColumnName="OwnerName" />
+                <ScalarProperty Name="CatId" ColumnName="CatId" />
+                <ScalarProperty Name="CatName" ColumnName="CatName" />
+                <ScalarProperty Name="PropertyName" ColumnName="PropertyName" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ListingType" ColumnName="ListingType" />
+                <ScalarProperty Name="RentAmount" ColumnName="RentAmount" />
+                <ScalarProperty Name="DepositAmount" ColumnName="DepositAmount" />
+                <ScalarProperty Name="SalePrice" ColumnName="SalePrice" />
+                <ScalarProperty Name="Bedrooms" ColumnName="Bedrooms" />
+                <ScalarProperty Name="Bathrooms" ColumnName="Bathrooms" />
+                <ScalarProperty Name="AreaSqFt" ColumnName="AreaSqFt" />
+                <ScalarProperty Name="Furnishing" ColumnName="Furnishing" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="District" ColumnName="District" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Locality" ColumnName="Locality" />
+                <ScalarProperty Name="Pincode" ColumnName="Pincode" />
+                <ScalarProperty Name="Availability" ColumnName="Availability" />
+                <ScalarProperty Name="PostedDate" ColumnName="PostedDate" />
+                <ScalarProperty Name="ImageId" ColumnName="ImageId" />
+                <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_searchApprovedProperties" FunctionName="MVC_Project_DBModel.Store.sp_searchApprovedProperties">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVC_Project_DBModel.sp_searchApprovedProperties_Result">
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="PropertyName" ColumnName="PropertyName" />
+                <ScalarProperty Name="OwnerName" ColumnName="OwnerName" />
+                <ScalarProperty Name="CatName" ColumnName="CatName" />
+                <ScalarProperty Name="ListingType" ColumnName="ListingType" />
+                <ScalarProperty Name="RentAmount" ColumnName="RentAmount" />
+                <ScalarProperty Name="SalePrice" ColumnName="SalePrice" />
+                <ScalarProperty Name="District" ColumnName="District" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Availability" ColumnName="Availability" />
+                <ScalarProperty Name="ImageId" ColumnName="ImageId" />
+                <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="PropertyRequests">
+            <EntityTypeMapping TypeName="MVC_Project_DBModel.PropertyRequest">
+              <MappingFragment StoreEntitySet="PropertyRequests">
+                <ScalarProperty Name="VisitTime" ColumnName="VisitTime" />
+                <ScalarProperty Name="VisitDate" ColumnName="VisitDate" />
+                <ScalarProperty Name="OwnerResponse" ColumnName="OwnerResponse" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="CheckOutDate" ColumnName="CheckOutDate" />
+                <ScalarProperty Name="CheckInDate" ColumnName="CheckInDate" />
+                <ScalarProperty Name="RenterId" ColumnName="RenterId" />
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_getOwnerRequests" FunctionName="MVC_Project_DBModel.Store.sp_getOwnerRequests">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVC_Project_DBModel.sp_getOwnerRequests_Result">
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="RenterId" ColumnName="RenterId" />
+                <ScalarProperty Name="CheckInDate" ColumnName="CheckInDate" />
+                <ScalarProperty Name="CheckOutDate" ColumnName="CheckOutDate" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="OwnerResponse" ColumnName="OwnerResponse" />
+                <ScalarProperty Name="VisitDate" ColumnName="VisitDate" />
+                <ScalarProperty Name="VisitTime" ColumnName="VisitTime" />
+                <ScalarProperty Name="PropertyName" ColumnName="PropertyName" />
+                <ScalarProperty Name="RenterName" ColumnName="RenterName" />
+                <ScalarProperty Name="ListingType" ColumnName="ListingType" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_getRenterRequests" FunctionName="MVC_Project_DBModel.Store.sp_getRenterRequests">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVC_Project_DBModel.sp_getRenterRequests_Result">
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="PropertyId" ColumnName="PropertyId" />
+                <ScalarProperty Name="RenterId" ColumnName="RenterId" />
+                <ScalarProperty Name="CheckInDate" ColumnName="CheckInDate" />
+                <ScalarProperty Name="CheckOutDate" ColumnName="CheckOutDate" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="OwnerResponse" ColumnName="OwnerResponse" />
+                <ScalarProperty Name="VisitDate" ColumnName="VisitDate" />
+                <ScalarProperty Name="VisitTime" ColumnName="VisitTime" />
+                <ScalarProperty Name="PropertyName" ColumnName="PropertyName" />
+                <ScalarProperty Name="OwnerName" ColumnName="OwnerName" />
+                <ScalarProperty Name="ListingType" ColumnName="ListingType" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_insertPropertyRequest" FunctionName="MVC_Project_DBModel.Store.sp_insertPropertyRequest" />
+          <FunctionImportMapping FunctionImportName="sp_updatePropertyRequest" FunctionName="MVC_Project_DBModel.Store.sp_updatePropertyRequest" />
+          <FunctionImportMapping FunctionImportName="sp_deletePropertyRequest" FunctionName="MVC_Project_DBModel.Store.sp_deletePropertyRequest" />
+          <FunctionImportMapping FunctionImportName="sp_updateRenterPropertyRequest" FunctionName="MVC_Project_DBModel.Store.sp_updateRenterPropertyRequest" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+		<Diagram Name="Model1" />
+	</Diagrams>
+  </Designer>
+</edmx:Edmx>

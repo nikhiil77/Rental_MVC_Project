@@ -1,0 +1,172 @@
+﻿@model IEnumerable<Rental_MVC_Project.Models.PendingPropertyCls>
+@{
+    ViewBag.Title = "PendingProperties_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Pending Properties</h2>
+<div class="table-responsive">
+    <table class="table table-bordered table-hover property-table">
+        <thead>
+            <tr>
+                <th>Property Name</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Listing Type</th>
+                <th>Price</th>
+                <th>Locality</th>
+                <th>City</th>
+                <th>District</th>
+                <th>Address</th>
+                <th>Images</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.propertyname</td>
+                    <td class="description-cell">
+                        @item.description
+                    </td>
+                    <td>@item.categoryname</td>
+                    <td>@item.listingtype</td>
+                    <td>
+                        @if (item.listingtype == "Rent")
+                        {
+                            <span>₹@item.rentamount / month</span> }
+                        else//listing type == sale
+                        {
+                            <span>₹@item.saleprice</span>}
+                    </td>
+                    <td>@item.locality</td>
+                    <td>@item.city</td>
+                    <td>@item.district</td>
+                    <td>@item.address</td>
+                    <td style="min-width:280px;">
+                        @if (item.propertyimages.Count > 0)
+                        {
+                            <div id="carousel-@item.propertyid"
+                                 class="carousel slide"
+                                 data-ride="carousel">
+                                <div class="carousel-inner">
+                                    @for (int i = 0; i < item.propertyimages.Count; i++)
+                                    {
+                                        <div class="item @(i == 0 ? "active" : "")">
+                                            <img src="@Url.Content("~/" + item.propertyimages[i].imagepath.TrimStart('~', '/', '\\').Replace("\\", "/"))"
+                                                 style="width:260px;height:190px;object-fit:cover;" />
+                                        </div>
+                                    }
+                                </div>
+                                <a class="left carousel-control"
+                                   href="#carousel-@item.propertyid"
+                                   data-slide="prev">
+                                    <span class="glyphicon glyphicon-chevron-left"></span>
+                                </a>
+                                <a class="right carousel-control"
+                                   href="#carousel-@item.propertyid"
+                                   data-slide="next">
+                                    <span class="glyphicon glyphicon-chevron-right"></span>
+                                </a>
+                            </div> }
+                        else
+                        {
+                            <span>No Images</span>}
+                    </td>
+                    <td style="min-width:150px;">
+                        @using (Html.BeginForm("ApproveProperty", "ManageProperty", FormMethod.Post))
+                        {
+                            <input type="hidden" name="id" value="@item.propertyid" />
+                            <button type="submit" class="btn btn-success btn-sm">
+                               Approve
+                            </button>
+                        }
+                       <br />
+                       @using (Html.BeginForm("RejectProperty", "ManageProperty", FormMethod.Post))
+                        {
+                           <input type="hidden" name="id" value="@item.propertyid" />
+                           <button type="submit" class="btn btn-danger btn-sm">
+                                Reject
+                           </button>
+                        }
+                    </td>
+                </tr>
+}
+        </tbody>
+    </table>
+</div>
+<style>
+    .property-table {
+        min-width: 1900px;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+        .property-table th,
+        .property-table td {
+            vertical-align: top !important;
+            padding: 10px;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+
+            /* Description */
+            .property-table th:nth-child(2),
+            .property-table td:nth-child(2) {
+                width: 450px;
+                line-height: 1.5;
+            }
+
+            /* Property name */
+            .property-table th:nth-child(1),
+            .property-table td:nth-child(1) {
+                width: 180px;
+            }
+
+            /* Category */
+            .property-table th:nth-child(3),
+            .property-table td:nth-child(3) {
+                width: 150px;
+            }
+
+            /* Listing type */
+            .property-table th:nth-child(4),
+            .property-table td:nth-child(4) {
+                width: 130px;
+            }
+
+            /* Price */
+            .property-table th:nth-child(5),
+            .property-table td:nth-child(5) {
+                width: 160px;
+            }
+
+            /* Location columns */
+            .property-table th:nth-child(6),
+            .property-table td:nth-child(6),
+            .property-table th:nth-child(7),
+            .property-table td:nth-child(7),
+            .property-table th:nth-child(8),
+            .property-table td:nth-child(8) {
+                width: 130px;
+            }
+
+            /* Address */
+            .property-table th:nth-child(9),
+            .property-table td:nth-child(9) {
+                width: 200px;
+            }
+
+            /* Images */
+            .property-table th:nth-child(10),
+            .property-table td:nth-child(10) {
+                width: 300px;
+            }
+
+            /* Action */
+            .property-table th:nth-child(11),
+            .property-table td:nth-child(11) {
+                width: 140px;
+            }
+</style>

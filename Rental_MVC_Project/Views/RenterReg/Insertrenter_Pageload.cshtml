@@ -1,0 +1,73 @@
+﻿@model Rental_MVC_Project.Models.RenterInsertCls
+@{
+    ViewBag.Title = "Insertrenter_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Renter Registration</h2>
+<div>
+    @using (Html.BeginForm("Insertrenter_BtnClick", "RenterReg", FormMethod.Post))
+    {
+        <div>
+            <label>Name:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.rentername)
+            @Html.ValidationMessageFor(m => m.rentername)
+        </div>
+
+        <div>
+            <label>Phone:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.phone)
+            @Html.ValidationMessageFor(m => m.phone)
+        </div>
+
+        <div>
+            <label>Address:</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.address)
+            @Html.ValidationMessageFor(m => m.address)
+        </div>
+
+        <div>
+            <label>City:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.city)
+            @Html.ValidationMessageFor(m => m.city)
+        </div>
+
+        <div>
+            <label>Email:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.email)
+            @Html.ValidationMessageFor(m => m.email)
+        </div>
+
+        <div>
+            <label>Password:</label>
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.pwd)
+            @Html.ValidationMessageFor(m => m.pwd)
+        </div>
+
+        <div>
+            <label>Confirm Password:</label>
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.confirmpwd)
+            @Html.ValidationMessageFor(m => m.confirmpwd)
+        </div>
+
+        <div>
+            <input type="submit" value="Register" />
+            @Html.DisplayFor(m => m.rentermsg)
+        </div>
+    }
+</div>
+

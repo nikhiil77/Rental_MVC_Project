@@ -1,0 +1,58 @@
+﻿
+@model Rental_MVC_Project.Models.PropertyRequestCls
+
+@{
+    ViewBag.Title = "Accept Property Request";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Accept Property Request</h2>
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <h4>Owner Response</h4>
+    </div>
+    <div class="panel-body">
+        <p><b>Property Name:</b> @Model.propertyname</p>
+        <p><b>Renter Name:</b> @Model.rentername</p>
+        <p><b>Renter Message:</b> @Model.message</p>
+        @using(Html.BeginForm("AcceptRequest_Click", "PropertyRequest", FormMethod.Post))
+        {
+           
+            @Html.HiddenFor(m => m.requestid)
+            <div class="form-group">
+                <label>Response Message</label>
+                @Html.TextAreaFor(m => m.ownerresponse, new
+                {
+                    @class = "form-control",
+                    rows = "4",
+                    required = "required",
+                    placeholder = "Enter your response to the renter"
+                })
+            </div>
+            <div class="form-group">
+                <label>Proposed Visit Date</label>
+                @Html.TextBoxFor(m => m.visitdate, "{0:yyyy-MM-dd}", new
+                {
+                    @class = "form-control",
+                    type = "date",
+                    required = "required"
+                })
+            </div>
+            <div class="form-group">
+                <label>Proposed Visit Time</label>
+                @Html.TextBox("visittime",
+                    Model.visittime.HasValue ? Model.visittime.Value.ToString(@"hh\:mm") : "",
+                    new
+                    {
+                        @class = "form-control",
+                        type = "time",
+                        required = "required"
+                    })
+            </div>
+            <button type="submit" class="btn btn-success">
+                Submit Acceptance
+            </button>
+            @Html.ActionLink("Cancel", "ReviewRequest_Pageload","PropertyRequest", new { id = Model.requestid },new { @class = "btn btn-default" })
+        }
+    </div>
+</div>

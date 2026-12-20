@@ -1,0 +1,18 @@
+﻿
+@{
+    ViewBag.Title = "AdminHome";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>AdminHome</h2>
+<div class="jumbotron">
+    <h2>Welcome to Admin Dashboard</h2>
+    <h3>Manage Categories</h3>
+    @Html.ActionLink("Add Category", "Insertcategory_Pageload", "Category")
+    <br /><br />
+    <h3>Manage Facilities</h3>
+    @Html.ActionLink("Add Facility", "Insertfacility_Pageload", "Facility")
+    <br /><br />
+    <h3>Manage Properties</h3>
+    @Html.ActionLink("Manage Properties", "PendingProperties_Pageload", "ManageProperty")
+</div>

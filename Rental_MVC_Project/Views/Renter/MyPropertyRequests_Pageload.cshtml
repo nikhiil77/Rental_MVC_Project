@@ -1,0 +1,101 @@
+﻿
+@model IEnumerable<Rental_MVC_Project.Models.PropertyRequestCls>
+
+@{
+    ViewBag.Title = "My Property Requests";
+}
+
+<h2>My Property Requests</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Property Name</th>
+                <th>Listing Type</th>
+                <th>My Message</th>
+                <th>Request Date</th>
+                <th>Rental Dates</th>
+                <th>Status</th>
+                <th>Owner Response</th>
+                <th>Visit Details</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.propertyname</td>
+                    <td>@item.listingtype</td>
+                    <td>@item.message</td>
+                    <td>@item.requestdate.ToString("dd-MM-yyyy")</td>
+                    <td>
+                        @if (item.listingtype == "Rent")
+                        {
+                            <span>
+                                Check-in: @(item.checkindate.HasValue ? item.checkindate.Value.ToString("dd-MM-yyyy") : "-")
+                            </span>
+                            <br />
+                            <span>
+                                Check-out: @(item.checkoutdate.HasValue ? item.checkoutdate.Value.ToString("dd-MM-yyyy") : "-")
+                            </span>
+                        }
+                        else
+                        {
+                            <span>Not applicable</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.status == "Pending")
+                        {
+                            <span class="label label-warning">Pending</span>
+                        }
+                        else if (item.status == "Accepted")
+                        {
+                            <span class="label label-success">Accepted</span>
+                        }
+                        else if (item.status == "Rejected")
+                        {
+                            <span class="label label-danger">Rejected</span>
+                        }
+                    </td>
+                    <td>
+                        @(string.IsNullOrEmpty(item.ownerresponse) ? "No response yet" : item.ownerresponse)
+                    </td>
+                    <td>
+                        @if (item.visitdate.HasValue)
+                        {
+                            <span>Date: @item.visitdate.Value.ToString("dd-MM-yyyy")</span>
+                            <br />
+                            <span>Time: @(item.visittime.HasValue ? item.visittime.Value.ToString(@"hh\:mm") : "-")</span>
+                        }
+                        else
+                        {
+                            <span>Not scheduled</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.status == "Pending" || item.status == "Rejected")
+                        {
+                            @Html.ActionLink("Edit", "EditPropertyRequest_Pageload", "Renter",new { id = item.requestid }, new { @class = "btn btn-primary" })
+                        <br /><br />
+                        @Html.ActionLink("Delete", "DeletePropertyRequest_Click", "Renter",new { id = item.requestid }, new { @class = "btn btn-danger" })
+                        }
+                        else
+                        {
+                            <span>Not allowed</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>You haven't submitted any property requests yet.</p>
+}
+<br />
+@Html.ActionLink("Back to Properties", "RenterHome_Pageload", "Renter", null, new { @class = "btn btn-primary" })

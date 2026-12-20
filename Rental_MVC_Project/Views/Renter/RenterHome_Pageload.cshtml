@@ -1,0 +1,112 @@
+﻿@model IEnumerable<Rental_MVC_Project.Models.PendingPropertyCls>
+@using Rental_MVC_Project.Models
+@{
+    ViewBag.Title = "RenterHome_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Find Your Property</h2>
+<div style="text-align:right; margin-bottom:15px;">
+    @Html.ActionLink("My Property Requests", "MyPropertyRequests_Pageload", "Renter",
+            null, new { @class = "btn btn-primary" })
+</div>
+
+@using (Html.BeginForm("searchproperty_click", "Renter", FormMethod.Get))
+{
+<div style="display:flex; flex-wrap:wrap; gap:15px; align-items:end;">
+
+    <div>
+        <label>Property Name</label><br />
+        <input type="text" name="propertyname" value="@ViewBag.PropertyName"
+               placeholder="Search property name" />
+    </div>
+
+    <div>
+        <label>Listing Type</label><br />
+        <select name="listingtype">
+            <option value="">All Types</option>
+            <option value="Rent" @(ViewBag.ListingType == "Rent" ? "selected" : "")>Rent</option>
+            <option value="Sale" @(ViewBag.ListingType == "Sale" ? "selected" : "")>Sale</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Category</label><br />
+        <select name="category">
+            <option value="">All Categories</option>
+            @foreach (var item in (List<ddlclass>)ViewBag.CategoryList)
+            {
+<option value="@item.catid" @(ViewBag.Category == item.catid.ToString() ? "selected" : "")>
+    @item.catname
+</option>                }
+        </select>
+    </div>
+
+    <div>
+        <label>Facilities</label><br />
+        <input type="text" name="facilities" value="@ViewBag.Facilities"
+               placeholder="e.g. Parking" />
+    </div>
+
+    <div>
+        <label>City</label><br />
+        <input type="text" name="city" value="@ViewBag.City"
+               placeholder="Enter city" />
+    </div>
+
+    <div>
+        <label>District</label><br />
+        <input type="text" name="district" value="@ViewBag.District"
+               placeholder="Enter district" />
+    </div>
+
+    <div>
+        <button type="submit" class="btn btn-primary">Search</button>
+        @Html.ActionLink("Clear Filters", "RenterHome_Pageload", "Renter",
+                 null, new { @class = "btn btn-default" })
+    </div>
+
+</div>
+}
+<hr />
+<h2>Available Properties</h2>
+@if (Model != null && Model.Any())
+{
+    foreach (var item in Model)
+    {
+        <div style="border:1px solid #ccc; padding:15px; margin-bottom:15px;">
+            <a href="@Url.Action("PropertyDetails_Display", "Renter", new { id = item.propertyid })">
+                @if (item.propertyimages != null && item.propertyimages.Any())
+                {
+                    <img src="@Url.Content(item.propertyimages.First().imagepath)"
+                         width="250" height="180"
+                         style="object-fit:cover;" />
+                }
+                else
+                {
+                    <p>No image available</p>
+                }
+                <h3>@item.propertyname</h3>
+            </a>
+            <p><b>Owner:</b> @item.ownername</p>
+            <p><b>Category:</b> @item.categoryname</p>
+            <p><b>Listing Type:</b> @item.listingtype</p>
+            @if (item.listingtype == "Rent")
+            {
+                <p><b>Rent:</b> ₹@item.rentamount</p>
+            }
+            else if (item.listingtype == "Sale")
+            {
+                <p><b>Sale Price:</b> ₹@item.saleprice</p>
+            }
+            <p><b>District:</b> @item.district</p>
+             <p><b>City:</b> @item.city</p>
+            <p><b>Availability:</b> @item.availability</p>
+            @Html.ActionLink("View Details", "PropertyDetails_Display", "Renter",
+                new { id = item.propertyid }, null)
+        </div>
+    }
+}
+else
+{
+    <p>No properties found.</p>
+}

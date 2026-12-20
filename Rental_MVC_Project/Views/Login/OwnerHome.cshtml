@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "OwnerHome";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="jumbotron">
+    <h3>Owner Dashboard</h3>
+    <p>Welcome! Manage your property listings and rental activities here.</p>
+    <h3>Add Property</h3>
+    @Html.ActionLink("Add Property", "Insertproperty_Pageload", "Property")
+    <br /><br />
+    @Html.ActionLink("My Properties", "MyProperties_Pageload", "OwnerProperty")
+    <br /><br />
+    @Html.ActionLink("Incoming Requests", "IncomingRequests_Pageload", "PropertyRequest")
+    <br /><br />
+</div>

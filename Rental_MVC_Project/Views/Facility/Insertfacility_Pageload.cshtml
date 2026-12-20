@@ -1,0 +1,23 @@
+﻿@model Rental_MVC_Project.Models.FacilityInsertCls
+@{
+    ViewBag.Title = "Insertfacility_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Add Facilities</h2>
+<div>
+    @using (Html.BeginForm("Insertfacility_BtnClick", "Facility", FormMethod.Post))
+    {
+        <div>
+            <label>Facility Name:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.facilityname)
+            @Html.ValidationMessageFor(m => m.facilityname)
+        </div>
+        <div>
+            <input type="submit" value="Insert" />
+            @Html.DisplayFor(m => m.facilitymsg)
+        </div>
+    }
+</div>

@@ -1,0 +1,30 @@
+﻿@model Rental_MVC_Project.Models.CategoryInsertCls
+@{
+    ViewBag.Title = "Insertcategory_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Add Category</h2>
+<div>
+    @using (Html.BeginForm("Insertcategory_BtnClick", "Category", FormMethod.Post))
+    {
+        <div>
+            <label>Category Name:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.catname)
+            @Html.ValidationMessageFor(m => m.catname)
+        </div>
+        <div>
+            <label>Description:</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.catdesc)
+            @Html.ValidationMessageFor(m => m.catdesc)
+        </div>
+        <div>
+            <input type="submit" value="Insert" />
+            @Html.DisplayFor(m => m.catmsg)
+        </div>
+    }
+</div>

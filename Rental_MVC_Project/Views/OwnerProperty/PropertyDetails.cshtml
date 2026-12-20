@@ -1,0 +1,71 @@
+﻿@model Rental_MVC_Project.Models.PendingPropertyCls
+@{
+    ViewBag.Title = "PropertyDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Property Details</h2>
+
+<div class="container">
+    <h3>@Model.propertyname</h3>
+    <p><strong>Category:</strong> @Model.categoryname</p>
+    <p><strong>Description:</strong> @Model.description</p>
+    <p><strong>Listing Type:</strong> @Model.listingtype</p>
+    @if (Model.listingtype == "Rent")
+    {
+        <p><strong>Rent Amount:</strong> ₹@Model.rentamount</p>
+        <p><strong>Deposit Amount:</strong> ₹@Model.depositamount</p> 
+    }
+    else
+    {
+        <p><strong>Sale Price:</strong> ₹@Model.saleprice</p>
+    }
+    <hr />
+    <h4>Property Information</h4>
+    <p><strong>Bedrooms:</strong> @Model.bedrooms</p>
+    <p><strong>Bathrooms:</strong> @Model.bathrooms</p>
+    <p><strong>Area:</strong> @Model.areasqft sq.ft</p>
+    <p><strong>Furnishing:</strong> @Model.furnishing</p>
+    <p><strong>Availability:</strong> @Model.availability</p>
+    <hr />
+    <h4>Location Details</h4>
+    <p><strong>Address:</strong> @Model.address</p>
+    <p><strong>Locality:</strong> @Model.locality</p>
+    <p><strong>City:</strong> @Model.city</p>
+    <p><strong>District:</strong> @Model.district</p>
+    <p><strong>Pincode:</strong> @Model.pincode</p>
+    <hr />
+    <h4>Facilities</h4>
+    @if (Model.MyFacilities != null && Model.MyFacilities.Count > 0)
+    {
+        foreach (var item in Model.MyFacilities)
+        {
+            <span class="label label-success">@item.Text</span> 
+        }
+    }
+    else
+    {
+        <p>No facilities added.</p>
+    }
+    <hr />
+    <h4>Property Images</h4>
+    @if (Model.propertyimages != null && Model.propertyimages.Count > 0)
+    {
+        foreach (var img in Model.propertyimages)
+        {
+            <img src="@Url.Content("~/" + img.imagepath.TrimStart('~', '/', '\\').Replace("\\", "/"))" width="200" height="150"
+              style="object-fit:cover; margin:10px;" />
+        }
+    }
+    else
+    {
+        <p> No images available.</p>
+    }
+    <hr />
+    <p><strong>Posted Date:</strong> @Model.posteddate.ToShortDateString()</p>
+    <p><strong>Approval Status:</strong> @Model.approvalstatus</p>
+    @Html.ActionLink("Back to My Properties", "MyProperties_Pageload", "OwnerProperty",null, new { @class = "btn btn-primary" })
+    <br />
+    @Html.ActionLink("Edit Property", "EditProperty", "OwnerProperty",new { id = Model.propertyid },new { @class = "btn btn-warning" })
+</div>
+

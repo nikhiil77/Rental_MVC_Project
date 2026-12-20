@@ -1,0 +1,173 @@
+﻿@model Rental_MVC_Project.Models.PropertyInsertCls
+
+@{
+    ViewBag.Title = "Insert Property";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Insert Property</h2>
+<div>
+    @using (Html.BeginForm("Insertproperty_BtnClick", "Property",FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div>
+            <label>Property Name:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.propertyname)
+            @Html.ValidationMessageFor(m => m.propertyname)
+        </div>
+        <div>
+            <label>Description:</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.description)
+            @Html.ValidationMessageFor(m => m.description)
+        </div>
+
+        <div>
+            <label>Category:</label>
+        </div>
+        <div>
+            @Html.DropDownList("ddlcategory",(SelectList)ViewBag.SelectCategory,"-- Select Category --")
+        </div>
+
+        <div>
+            <label>Listing Type:</label>
+        </div>
+        <div>
+            @Html.DropDownList("ddllistingtype",(SelectList)ViewBag.SelectListingType,"-- Select Listing Type --")
+        </div>
+
+        <div>
+            <label>Rent Amount:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.rentamount)
+        </div>
+
+        <div>
+            <label>Deposit Amount:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.depositamount)
+        </div>
+
+        <div>
+            <label>Sale Price:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.saleprice)
+        </div>
+
+        <div>
+            <label>Bedrooms:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.bedrooms)
+        </div>
+
+        <div>
+            <label>Bathrooms:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.bathrooms)
+        </div>
+
+        <div>
+            <label>Area (Sq.Ft):</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.areasqft)
+        </div>
+
+        <div>
+            <label>Furnishing:</label>
+        </div>
+        <div>
+            @Html.DropDownList("ddlfurnishing",(SelectList)ViewBag.SelectFurnishing,"-- Select Furnishing --")
+        </div>
+
+        <div>
+            <label>Address:</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.address)
+        </div>
+
+        <div>
+            <label>District:</label>
+        </div>
+        <div>
+            @Html.DropDownList("ddldistrict",(SelectList)ViewBag.SelectDistrict,"-- Select District --",new { @id = "district-ddl" })
+        </div>
+        <div>
+            <label>City:</label>
+        </div>
+        <div>
+            <select id="city-ddl" name="ddlcity">
+                <option value="">-- Select City --</option>
+            </select>
+        </div>
+        <div>
+            <label>Locality:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.locality)
+        </div>
+
+        <div>
+            <label>Pincode:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.pincode)
+        </div>
+
+        <div>
+            <label>Facilities:</label>
+        </div>
+        <div>
+            @foreach (var item in Model.MyFacilities)
+            {
+                <label>
+                    <input type="checkbox" value="@item.Value" checked="@item.IsChecked" name="selectedFacilities" id="@item.Value" />
+                    @Html.Raw(item.Text)
+                </label>
+                <br />
+            }
+        </div>
+        <div>
+            <label>Property Images:</label>
+        </div>
+        <div>
+            @Html.TextBox("file", "", new { type = "file", multiple = "multiple" })
+        </div>
+        <br />
+        <div>
+            <input type="submit" value="Add Property" />
+            @Html.DisplayFor(m => m.propertymsg)
+        </div>
+    }
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $('#district-ddl').change(function () {
+        var districtId = $(this).val();
+        $('#city-ddl').empty();
+        $('#city-ddl').append('<option value="">-- Select City --</option>');
+        if (districtId != "")
+        {
+            $.ajax({
+                url: '@Url.Action("GetCities", "Property")',
+                data: { did: districtId },
+                success: function (data)
+                {
+                    $.each(data, function (index, item)
+                    {
+                        $('#city-ddl').append('<option value="' + item.Value + '">' + item.Text + '</option>'
+                        );
+                    });
+                }
+            });
+        }
+    });
+</script>

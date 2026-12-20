@@ -1,0 +1,114 @@
+﻿
+@model IEnumerable<Rental_MVC_Project.Models.PendingPropertyCls>
+
+@{ ViewBag.Title = "My Properties";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<h2>My Properties</h2>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Property Name</th>
+                <th>Category</th>
+                <th>Listing Type</th>
+                <th>Price</th>
+                <th>City</th>
+                <th>District</th>
+                <th>Posted Date</th>
+                <th>Approval Status</th>
+                <th>Availability</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+<tr>
+    <td>
+        @if (item.propertyimages.Count > 0)
+        {
+<img src="@Url.Content("~/" + item.propertyimages[0].imagepath.TrimStart('~', '/', '\\').Replace("\\", "/"))"
+     style="width:120px;height:90px;object-fit:cover;" /> }
+                else
+                {
+<span>No Image</span>}
+    </td>
+
+    <td>@item.propertyname</td>
+
+    <td>@item.categoryname</td>
+
+    <td>@item.listingtype</td>
+
+    <td>
+        @if (item.listingtype == "Rent")
+        {
+<span>₹@item.rentamount / month</span> }
+                else
+                {
+<span>₹@item.saleprice</span>}
+    </td>
+
+    <td>@item.city</td>
+
+    <td>@item.district</td>
+
+    <td>@item.posteddate.ToShortDateString()</td>
+
+    <td>@item.approvalstatus</td>
+
+    <td>
+        @if (item.availability == "Available")
+        {
+<span class="label label-success">Available</span> }
+                else if (item.availability == "Rented")
+                {
+<span class="label label-warning">Rented</span> }
+                else if (item.availability == "Sold")
+                {
+<span class="label label-danger">Sold</span>}
+    </td>
+
+    <td>
+        @Html.ActionLink("View Details", "PropertyDetails",
+                 new { id = item.propertyid },
+                 new { @class = "btn btn-primary btn-sm" })
+
+        @if (item.approvalstatus == "Rejected")
+        {
+<br /><br />
+
+                    @Html.ActionLink("Resubmit for Approval", "ResubmitProperty",
+                             new { id = item.propertyid },
+                             new { @class = "btn btn-warning btn-sm" })}
+
+        @if (item.approvalstatus == "Approved")
+        {
+<br /><br /> if (item.availability == "Available")
+                    {
+                        if (item.listingtype == "Rent")
+                        {
+@Html.ActionLink("Mark as Rented", "UpdateAvailability",
+         new { id = item.propertyid },
+         new { @class = "btn btn-warning btn-sm" }) }
+                        else if (item.listingtype == "Sale")
+                        {
+@Html.ActionLink("Mark as Sold", "UpdateAvailability",
+         new { id = item.propertyid },
+         new { @class = "btn btn-danger btn-sm" }) }
+                    }
+                    else if (item.availability == "Rented" || item.availability == "Sold")
+                    {
+@Html.ActionLink("Mark as Available", "UpdateAvailability",
+         new { id = item.propertyid },
+         new { @class = "btn btn-success btn-sm" })}
+                }
+    </td>
+</tr>            }
+        </tbody>
+    </table>
+</div>

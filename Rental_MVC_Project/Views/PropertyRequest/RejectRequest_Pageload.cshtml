@@ -1,0 +1,48 @@
+﻿
+@model Rental_MVC_Project.Models.PropertyRequestCls
+
+@{
+    ViewBag.Title = "Reject Property Request";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Reject Property Request</h2>
+
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <h4>Owner Response</h4>
+    </div>
+
+    <div class="panel-body">
+
+        <p><b>Property Name:</b> @Model.propertyname</p>
+        <p><b>Renter Name:</b> @Model.rentername</p>
+        <p><b>Renter Message:</b> @Model.message</p>
+
+        @using (Html.BeginForm("RejectRequest_Click", "PropertyRequest", FormMethod.Post))
+        {
+            
+            @Html.HiddenFor(m => m.requestid)
+
+            <div class="form-group">
+                <label>Reason for Rejection / Response Message</label>
+                @Html.TextAreaFor(m => m.ownerresponse, new
+                {
+                    @class = "form-control",
+                    rows = "4",
+                    required = "required",
+                    placeholder = "Enter your response to the renter"
+                })
+            </div>
+
+            <button type="submit" class="btn btn-danger">
+                Submit Rejection
+            </button>
+
+            @Html.ActionLink("Cancel", "ReviewRequest_Pageload",
+                "PropertyRequest", new { id = Model.requestid },
+                new { @class = "btn btn-default" })
+        }
+
+    </div>
+</div>

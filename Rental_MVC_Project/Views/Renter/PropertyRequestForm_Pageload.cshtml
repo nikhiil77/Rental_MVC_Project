@@ -1,0 +1,29 @@
+﻿
+@{
+    ViewBag.Title = "Property Request";
+}
+
+<h2>Property Request Form</h2>
+
+@using (Html.BeginForm("SendPropertyRequest_Click", "Renter", FormMethod.Post))
+{
+    @Html.Hidden("propertyid", (int)ViewBag.PropertyId)
+    <div>
+        <label>Message</label>
+        <textarea name="message" class="form-control" rows="4" required></textarea>
+    </div>
+    if(ViewBag.ListingType == "Rent")
+    {
+        <div>
+            <label>Check-in Date</label>
+            <input type="date" name="checkindate" class="form-control" required />
+        </div>
+
+        <div>
+            <label>Check-out Date</label>
+            <input type="date" name="checkoutdate" class="form-control" required />
+        </div>
+    }
+    <br />
+    <button type="submit" class="btn btn-primary">Submit Request</button>
+}
